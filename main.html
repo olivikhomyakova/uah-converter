@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конвертер гривні</title>
+  <style>
+    body { margin: 0; background: #0057B7; color: white; font-family: 'Segoe UI', sans-serif; text-align: center; padding: 20px; }
+    .container { max-width: 500px; margin: 0 auto; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; }
+    h1 { color: #FFD700; }
+    input, select, button { margin: 10px; padding: 12px; font-size: 16px; border-radius: 8px; }
+    button { background: #FFD700; color: #000; font-weight: bold; }
+    #result { font-size: 1.8em; margin: 20px; color: #FFD700; }
+    .rates { font-size: 0.9em; color: #ccc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Конвертер UAH</h1>
+    <input type="number" id="amount" placeholder="Сума в гривнях" value="1000">
+    <select id="currency">
+      <option value="USD">USD — Долар США</option>
+      <option value="EUR">EUR — Євро</option>
+      <option value="PLN">PLN — Злотий</option>
+    </select>
+    <button onclick="convert()">Конвертувати</button>
+    <div id="result"></div>
+    <div class="rates" id="rates"></div>
+  </div>
+
+  <script>
+    const rates = {
+      USD: 41.50,
+      EUR: 45.20,
+      PLN: 10.15
+    };
+
+    const lastUpdate = new Date().toLocaleString('uk-UA');
+
+    function convert() {
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const currency = document.getElementById('currency').value;
+      const rate = rates[currency];
+      const result = (amount / rate).toFixed(2);
+      
+      document.getElementById('result').innerHTML = 
+        `<strong>${result} ${currency}</strong><br><small>1 ${currency} = ${rate} UAH</small>`;
+      
+      document.getElementById('rates').textContent = 
+        `Оновлено: ${lastUpdate} | USD: ${rates.USD} | EUR: ${rates.EUR} | PLN: ${rates.PLN}`;
+    }
+
+    // Автообновление при загрузке
+    window.onload = () => {
+      convert();
+    };
+  </script>
+</body>
+</html>
